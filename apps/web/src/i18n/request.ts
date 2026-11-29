@@ -3,6 +3,7 @@ import { notFound } from 'next/navigation';
 import { hasLocale } from 'next-intl';
 import { getRequestConfig } from 'next-intl/server';
 import { routing } from './routing';
+import { formats } from './formats';
 
 export default getRequestConfig(async ({ locale }) => {
   if (!locale) {
@@ -16,6 +17,7 @@ export default getRequestConfig(async ({ locale }) => {
 
   return {
     locale,
+    formats,
     messages: (await import(`../../messages/${locale}.json`)).default,
   };
 });
