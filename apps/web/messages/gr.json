@@ -8,5 +8,93 @@
       }
     },
     "title": "Hello world!"
+  },
+  "landing": {
+    "meta": {
+      "title": "Tutorbase",
+      "description": "Kurse, Materialien, Quizze und Live-Sitzungen mit unabhängigen Tutoren."
+    },
+    "hero": {
+      "title": "Lerne mit einem unabhängigen Tutor",
+      "lead": "Lies die Materialien, mach die Quizze und buche eine Einzelsitzung.",
+      "findCourse": "Kurs finden",
+      "startTeaching": "Unterricht geben"
+    },
+    "features": {
+      "title": "Das kannst du hier",
+      "materials": {
+        "title": "Kursmaterialien",
+        "text": "Tutoren laden PDF- und Markdown-Dateien hoch. Lernende lesen sie und markieren sie als erledigt."
+      },
+      "sessions": {
+        "title": "Live-Sitzungen",
+        "text": "Tutoren legen wöchentliche Zeiten fest. Lernende buchen einen freien Termin in ihrer eigenen Zeitzone."
+      },
+      "quizzes": {
+        "title": "Quizze und Fortschritt",
+        "text": "Übe so oft du willst. Dein bestes Ergebnis zählt für den Fortschritt."
+      }
+    },
+    "how": {
+      "title": "So funktioniert es",
+      "tutors": {
+        "title": "Für Tutoren",
+        "steps": {
+          "profile": {
+            "title": "Kurs anlegen",
+            "text": "Titel, Beschreibung, Fach und Niveau eintragen."
+          },
+          "materials": {
+            "title": "Materialien und ein Quiz hinzufügen",
+            "text": "Dateien hochladen und Multiple-Choice-Fragen schreiben."
+          },
+          "publish": {
+            "title": "Zeiten festlegen und veröffentlichen",
+            "text": "Wöchentliche Fenster öffnen und veröffentlichen, sobald ein Material da ist."
+          }
+        }
+      },
+      "students": {
+        "title": "Für Lernende",
+        "steps": {
+          "enroll": {
+            "title": "Kostenlos einschreiben",
+            "text": "Katalog durchsuchen und einem veröffentlichten Kurs beitreten."
+          },
+          "study": {
+            "title": "Lernen und Quizze machen",
+            "text": "Materialien als erledigt markieren. Das beste Quiz-Ergebnis bleibt stehen."
+          },
+          "book": {
+            "title": "Eine Sitzung buchen",
+            "text": "Einen freien Termin in den nächsten vier Wochen wählen."
+          }
+        }
+      }
+    },
+    "featured": {
+      "title": "Ausgewählte Kurse",
+      "materials": "{count, plural, one {# Material} other {# Materialien}}"
+    },
+    "subjects": {
+      "languages": "Sprachen",
+      "mathematics": "Mathematik",
+      "science": "Naturwissenschaften",
+      "programming": "Programmieren",
+      "music": "Musik",
+      "examPreparation": "Prüfungsvorbereitung",
+      "other": "Sonstiges"
+    },
+    "levels": {
+      "beginner": "Anfänger",
+      "intermediate": "Mittelstufe",
+      "advanced": "Fortgeschritten"
+    },
+    "footer": {
+      "tagline": "Kurse und Live-Sitzungen für unabhängige Tutoren.",
+      "courses": "Kurse",
+      "logIn": "Anmelden",
+      "signUp": "Registrieren"
+    }
   }
 }
