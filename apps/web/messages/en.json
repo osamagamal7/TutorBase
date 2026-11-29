@@ -1,0 +1,12 @@
+{
+  "HomePage": {
+    "dashboard": {
+      "title": "Dashboard",
+      "description": "Your courses and upcoming sessions.",
+      "actions": {
+        "newCourse": "New course"
+      }
+    },
+    "title": "Hello world!"
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "HomePage": {
+    "dashboard": {
+      "title": "Armaturenbrett",
+      "description": "Deine Kurse und kommende Sitzungen.",
+      "actions": {
+        "newCourse": "Neuer Kurs"
+      }
+    },
+    "title": "Hello world!"
+  }
+}
