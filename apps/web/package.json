@@ -8,6 +8,7 @@
     "start": "next start",
     "lint": "eslint",
     "typecheck": "next typegen && tsc --noEmit",
+    "i18n:check": "node scripts/check-messages.mjs",
     "format": "prettier --write .",
     "format:check": "prettier --check ."
   },

@@ -10,6 +10,7 @@
     "test": "turbo test",
     "lint": "turbo lint",
     "typecheck": "turbo typecheck",
+    "i18n:check": "pnpm --filter @tutorbase/web i18n:check",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "prepare": "husky"
