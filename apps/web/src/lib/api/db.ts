@@ -3,7 +3,6 @@ import type { Course, User } from '@tutorbase/shared';
 import { apiError } from './errors';
 import {
   DEMO_PASSWORD,
-  seedAttempts,
   seedAvailability,
   seedBookings,
   seedCompletions,
@@ -11,8 +10,6 @@ import {
   seedEnrollments,
   seedMaterials,
   seedProfiles,
-  seedQuestions,
-  seedQuizzes,
   seedUsers,
   type Completion,
 } from './fixtures';
@@ -28,9 +25,6 @@ export const db = {
   completions: seedCompletions.map((completion) => ({ ...completion })),
   availability: seedAvailability.map((rule) => ({ ...rule })),
   bookings: seedBookings.map((booking) => ({ ...booking })),
-  quizzes: seedQuizzes.map((quiz) => ({ ...quiz })),
-  questions: seedQuestions.map((question) => ({ ...question })),
-  attempts: seedAttempts.map((attempt) => ({ ...attempt })),
 };
 
 export function requireUser(): User {

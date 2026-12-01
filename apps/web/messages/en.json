@@ -1,22 +1,33 @@
 {
-  "HomePage": {
-    "dashboard": {
-      "title": "Dashboard",
-      "description": "Your courses and upcoming sessions.",
-      "actions": {
-        "newCourse": "New course"
-      }
-    },
-    "title": "Hello world!"
+  "appNav": {
+    "myCourses": "My courses",
+    "availability": "Availability",
+    "browseCourses": "Browse courses",
+    "logOut": "Log out",
+    "mockRole": "Mock role",
+    "roleTutor": "Tutor",
+    "roleStudent": "Student"
+  },
+  "tutorCourses": {
+    "title": "My courses",
+    "description": "Create, edit, and publish the courses you teach.",
+    "emptyTitle": "Course list comes next",
+    "emptyText": "TB-017a will load your courses here."
+  },
+  "tutorAvailability": {
+    "title": "Availability",
+    "description": "Weekly hours, session length, bio, meeting link, and time zone.",
+    "emptyTitle": "Availability editor comes next",
+    "emptyText": "TB-021 will add profile fields, weekly windows, and upcoming sessions."
   },
   "landing": {
     "meta": {
       "title": "Tutorbase",
-      "description": "Courses, materials, quizzes, and live sessions with independent tutors."
+      "description": "Courses, materials, live sessions, and an Ask-this-course assistant with independent tutors."
     },
     "hero": {
       "title": "Learn with an independent tutor",
-      "lead": "Read the materials, take the quizzes, and book a one-to-one session.",
+      "lead": "Read the materials, book a one-to-one session, and ask questions grounded in your course.",
       "findCourse": "Find a course",
       "startTeaching": "Start teaching"
     },
@@ -30,9 +41,9 @@
         "title": "Live sessions",
         "text": "Tutors set weekly hours. Students book a free slot in their own time zone."
       },
-      "quizzes": {
-        "title": "Quizzes and progress",
-        "text": "Practice as often as you like. Your best score counts toward progress."
+      "ask": {
+        "title": "Ask this course",
+        "text": "Students get answers from their enrolled course materials, with citations."
       }
     },
     "how": {
@@ -45,8 +56,8 @@
             "text": "Add a title, description, subject, and level."
           },
           "materials": {
-            "title": "Add materials and a quiz",
-            "text": "Upload the files and write multiple-choice questions."
+            "title": "Add materials",
+            "text": "Upload PDF or Markdown files students will study."
           },
           "publish": {
             "title": "Set your hours and publish",
@@ -62,8 +73,8 @@
             "text": "Browse the catalogue and join a published course."
           },
           "study": {
-            "title": "Study and take quizzes",
-            "text": "Mark materials done and keep your best quiz score."
+            "title": "Study materials",
+            "text": "Mark materials done and track progress on the learning page."
           },
           "book": {
             "title": "Book a session",

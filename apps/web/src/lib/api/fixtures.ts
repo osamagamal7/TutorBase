@@ -4,9 +4,6 @@ import {
   CourseSchema,
   EnrollmentSchema,
   MaterialSchema,
-  QuestionSchema,
-  QuizAttemptSchema,
-  QuizSchema,
   TutorProfileSchema,
   UserSchema,
   type AvailabilityRule,
@@ -14,9 +11,6 @@ import {
   type Course,
   type Enrollment,
   type Material,
-  type Question,
-  type Quiz,
-  type QuizAttempt,
   type TutorProfile,
   type User,
 } from '@tutorbase/shared';
@@ -40,7 +34,6 @@ const python = 'c5555555-5555-4555-8555-555555555555';
 const goethe = 'c6666666-6666-4666-8666-666666666666';
 
 const greetings = 'a2222222-2222-4222-8222-222222222222';
-const germanQuiz = 'd1111111-1111-4111-8111-111111111111';
 const samGerman = 'e1111111-1111-4111-8111-111111111111';
 
 const publishedAt = '2026-09-01T08:00:00.000Z';
@@ -365,63 +358,6 @@ export const seedBookings: Booking[] = [
     reminder_sent_at: null,
   },
 ].map((booking) => BookingSchema.parse(booking));
-
-export const seedQuizzes: Quiz[] = [
-  {
-    id: germanQuiz,
-    course_id: german,
-    title: 'Week 1 check',
-    status: 'published',
-    pass_score: 70,
-  },
-  {
-    id: 'd2222222-2222-4222-8222-222222222222',
-    course_id: python,
-    title: 'Setup quiz',
-    status: 'draft',
-    pass_score: 70,
-  },
-].map((quiz) => QuizSchema.parse(quiz));
-
-export const seedQuestions: Question[] = [
-  {
-    id: 'b1111111-1111-4111-8111-111111111111',
-    quiz_id: germanQuiz,
-    position: 0,
-    prompt: 'What does "Guten Tag" mean?',
-    options: ['Good night', 'Good day', 'Thank you'],
-    correct_index: 1,
-    explanation: 'It is the usual daytime greeting.',
-  },
-  {
-    id: 'b2222222-2222-4222-8222-222222222222',
-    quiz_id: germanQuiz,
-    position: 1,
-    prompt: 'Which letter comes after A in the German alphabet song we use?',
-    options: ['B', 'C'],
-    correct_index: 0,
-    explanation: null,
-  },
-  {
-    id: 'b3333333-3333-4333-8333-333333333333',
-    quiz_id: 'd2222222-2222-4222-8222-222222222222',
-    position: 0,
-    prompt: 'What runs a Python file?',
-    options: ['A browser', 'The Python interpreter'],
-    correct_index: 1,
-    explanation: null,
-  },
-].map((question) => QuestionSchema.parse(question));
-
-export const seedAttempts: QuizAttempt[] = [
-  {
-    id: 'f1111111-1111-4111-8111-111111111111',
-    quiz_id: germanQuiz,
-    student_id: sam,
-    answers: [1, 0],
-    score: 100,
-  },
-].map((attempt) => QuizAttemptSchema.parse(attempt));
 
 if (seedUsers.filter((user) => user.role === 'tutor').length !== 2) {
   throw new Error('Seed needs 2 tutors');

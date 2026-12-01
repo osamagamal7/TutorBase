@@ -1,22 +1,33 @@
 {
-  "HomePage": {
-    "dashboard": {
-      "title": "Armaturenbrett",
-      "description": "Deine Kurse und kommende Sitzungen.",
-      "actions": {
-        "newCourse": "Neuer Kurs"
-      }
-    },
-    "title": "Hello world!"
+  "appNav": {
+    "myCourses": "Meine Kurse",
+    "availability": "Verfügbarkeit",
+    "browseCourses": "Kurse durchsuchen",
+    "logOut": "Abmelden",
+    "mockRole": "Mock-Rolle",
+    "roleTutor": "Tutor",
+    "roleStudent": "Lernender"
+  },
+  "tutorCourses": {
+    "title": "Meine Kurse",
+    "description": "Kurse anlegen, bearbeiten und veröffentlichen.",
+    "emptyTitle": "Kursliste folgt als Nächstes",
+    "emptyText": "TB-017a lädt hier deine Kurse."
+  },
+  "tutorAvailability": {
+    "title": "Verfügbarkeit",
+    "description": "Wöchentliche Zeiten, Sitzungslänge, Bio, Meeting-Link und Zeitzone.",
+    "emptyTitle": "Verfügbarkeitseditor folgt als Nächstes",
+    "emptyText": "TB-021 ergänzt Profilfelder, Wochenfenster und kommende Sitzungen."
   },
   "landing": {
     "meta": {
       "title": "Tutorbase",
-      "description": "Kurse, Materialien, Quizze und Live-Sitzungen mit unabhängigen Tutoren."
+      "description": "Kurse, Materialien, Live-Sitzungen und ein Ask-this-course-Assistent mit unabhängigen Tutoren."
     },
     "hero": {
       "title": "Lerne mit einem unabhängigen Tutor",
-      "lead": "Lies die Materialien, mach die Quizze und buche eine Einzelsitzung.",
+      "lead": "Lies die Materialien, buche eine Einzelsitzung und stelle Fragen aus deinem Kurs.",
       "findCourse": "Kurs finden",
       "startTeaching": "Unterricht geben"
     },
@@ -30,9 +41,9 @@
         "title": "Live-Sitzungen",
         "text": "Tutoren legen wöchentliche Zeiten fest. Lernende buchen einen freien Termin in ihrer eigenen Zeitzone."
       },
-      "quizzes": {
-        "title": "Quizze und Fortschritt",
-        "text": "Übe so oft du willst. Dein bestes Ergebnis zählt für den Fortschritt."
+      "ask": {
+        "title": "Ask this course",
+        "text": "Antworten kommen aus den Materialien der eingeschriebenen Kurse, mit Quellenangaben."
       }
     },
     "how": {
@@ -45,8 +56,8 @@
             "text": "Titel, Beschreibung, Fach und Niveau eintragen."
           },
           "materials": {
-            "title": "Materialien und ein Quiz hinzufügen",
-            "text": "Dateien hochladen und Multiple-Choice-Fragen schreiben."
+            "title": "Materialien hinzufügen",
+            "text": "PDF- oder Markdown-Dateien hochladen, die Lernende studieren."
           },
           "publish": {
             "title": "Zeiten festlegen und veröffentlichen",
@@ -62,8 +73,8 @@
             "text": "Katalog durchsuchen und einem veröffentlichten Kurs beitreten."
           },
           "study": {
-            "title": "Lernen und Quizze machen",
-            "text": "Materialien als erledigt markieren. Das beste Quiz-Ergebnis bleibt stehen."
+            "title": "Materialien lernen",
+            "text": "Materialien als erledigt markieren und den Fortschritt auf der Lernseite sehen."
           },
           "book": {
             "title": "Eine Sitzung buchen",

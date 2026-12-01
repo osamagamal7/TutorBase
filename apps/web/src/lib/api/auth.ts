@@ -29,8 +29,6 @@ export const authApi: Pick<
   | 'logout'
   | 'me'
   | 'updateMe'
-  | 'exportMe'
-  | 'deleteMe'
   | 'myCourses'
   | 'tutorProfile'
   | 'updateTutorProfile'
@@ -101,99 +99,6 @@ export const authApi: Pick<
       user.locale = parsed.locale;
       user.timezone = parsed.timezone;
       return { ...user };
-    });
-  },
-
-  exportMe() {
-    return run(() => {
-      const user = requireUser();
-      return {
-        user: { ...user },
-        tutor_profile:
-          db.profiles.find((profile) => profile.user_id === user.id) ?? null,
-        enrollments: db.enrollments.filter(
-          (enrollment) => enrollment.student_id === user.id,
-        ),
-        bookings: db.bookings.filter(
-          (booking) =>
-            booking.student_id === user.id || booking.tutor_id === user.id,
-        ),
-        quiz_attempts: db.attempts.filter(
-          (attempt) => attempt.student_id === user.id,
-        ),
-      };
-    });
-  },
-
-  deleteMe(input) {
-    return run(() => {
-      const user = requireUser();
-      if (db.passwords.get(user.email) !== input.password) {
-        throw apiError('INVALID_CREDENTIALS', 'Email or password is incorrect');
-      }
-      const ownedIds = db.courses
-        .filter((course) => course.tutor_id === user.id)
-        .map((course) => course.id);
-      const blocked = db.courses.some(
-        (course) =>
-          course.tutor_id === user.id &&
-          course.status === 'published' &&
-          db.enrollments.some(
-            (enrollment) => enrollment.course_id === course.id,
-          ),
-      );
-      if (blocked) {
-        throw apiError(
-          'UNPUBLISH_REQUIRED',
-          'Unpublish courses that still have students before deleting your account',
-        );
-      }
-      const owned = new Set(ownedIds);
-      const quizIds = new Set(
-        db.quizzes
-          .filter((quiz) => owned.has(quiz.course_id))
-          .map((quiz) => quiz.id),
-      );
-      db.questions = db.questions.filter(
-        (question) => !quizIds.has(question.quiz_id),
-      );
-      db.attempts = db.attempts.filter(
-        (attempt) =>
-          !quizIds.has(attempt.quiz_id) && attempt.student_id !== user.id,
-      );
-      db.quizzes = db.quizzes.filter((quiz) => !quizIds.has(quiz.id));
-      db.materials = db.materials.filter(
-        (material) => !owned.has(material.course_id),
-      );
-      db.enrollments = db.enrollments.filter(
-        (enrollment) =>
-          enrollment.student_id !== user.id && !owned.has(enrollment.course_id),
-      );
-      const enrollmentIds = new Set(
-        db.enrollments.map((enrollment) => enrollment.id),
-      );
-      const materialIds = new Set(db.materials.map((material) => material.id));
-      db.completions = db.completions.filter(
-        (completion) =>
-          enrollmentIds.has(completion.enrollment_id) &&
-          materialIds.has(completion.material_id),
-      );
-      db.bookings = db.bookings.filter(
-        (booking) =>
-          booking.tutor_id !== user.id &&
-          booking.student_id !== user.id &&
-          !owned.has(booking.course_id),
-      );
-      db.courses = db.courses.filter((course) => course.tutor_id !== user.id);
-      db.availability = db.availability.filter(
-        (rule) => rule.tutor_id !== user.id,
-      );
-      db.profiles = db.profiles.filter(
-        (profile) => profile.user_id !== user.id,
-      );
-      db.users = db.users.filter((item) => item.id !== user.id);
-      db.passwords.delete(user.email);
-      db.currentUserId = null;
     });
   },
 

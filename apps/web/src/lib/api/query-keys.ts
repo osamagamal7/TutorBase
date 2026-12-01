@@ -31,10 +31,4 @@ export const queryKeys = {
     all: ['bookings'] as const,
     list: (scope: 'upcoming' | 'past') => ['bookings', scope] as const,
   },
-  quizzes: {
-    all: ['quizzes'] as const,
-    list: (courseId: string) => ['quizzes', 'list', courseId] as const,
-    detail: (id: string) => ['quizzes', 'detail', id] as const,
-    attempts: (quizId: string) => ['quizzes', 'attempts', quizId] as const,
-  },
 };
