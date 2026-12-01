@@ -6,7 +6,7 @@ export default function PublicLayout({ children }: LayoutProps<'/[locale]'>) {
     <>
       <Header />
       <main className="flex-1">{children}</main>
-      <footer>Footer</footer>
+      <Footer />
     </>
   );
 }

@@ -1,4 +1,4 @@
-import Link from 'next/link';
+import { Link } from '@/i18n/navigation';
 import { Button } from '@/components/ui/button';
 import { Sheet, SheetContent, SheetTrigger } from '@/components/ui/sheet';
 
@@ -7,7 +7,7 @@ export default function Header() {
     <header className="flex justify-between items-center p-4">
       <div className="flex items-center gap-2">
         <Link href="/">
-          <h1 className="text-2xl font-bold">Tutorbase</h1>
+          <span className="text-2xl font-bold">Tutorbase</span>
         </Link>
       </div>
       <nav className="hidden md:flex">
