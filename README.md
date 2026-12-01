@@ -1,8 +1,8 @@
 # Tutorbase
 
-Tutorbase is a web platform for independent tutors and small schools. Tutors publish courses, upload materials, set weekly availability for live one-to-one sessions, and create quizzes. Students browse the catalogue, enroll for free, read materials, book sessions, take quizzes, and see their progress. An AI assistant answers questions using only the materials of enrolled courses, with citations, and helps tutors generate quiz questions.
+Tutorbase is a web platform for independent tutors and small schools. Tutors publish courses, upload materials, and set weekly availability for live one-to-one sessions. Students browse the catalogue, enroll for free, read materials, book sessions, and ask an AI assistant that answers only from enrolled course materials (with citations).
 
-The product rules, data model, and API are in [`docs/PROJECT-SPEC.md`](docs/PROJECT-SPEC.md). Screen layouts are in the [wireframes](https://cursor.com/canvas/store-313d95f8-a359-408f-b7f5-88523446e4f6/52a8c66e-bc0f-4c11-93e5-5fca28bde28b).
+This repository follows **Tutorbase Compact**: same stack and product idea, reduced scope so two people **pair programming ~12 hours/week total** can finish within **6 months** without stretching. Full rules: [`docs/PROJECT-SPEC.md`](docs/PROJECT-SPEC.md). Deferred work: [`docs/tasks/stretch.md`](docs/tasks/stretch.md).
 
 ## Run
 
@@ -17,60 +17,49 @@ pnpm dev
 
 ## Users
 
-| Role    | What they can do                                                                                         | How they get the role                |
-| ------- | -------------------------------------------------------------------------------------------------------- | ------------------------------------ |
-| Student | Browse, enroll, read materials, book sessions, take quizzes, use the AI assistant                        | Chooses "I want to learn" at sign-up |
-| Tutor   | Everything a student can, plus create and manage their own courses, materials, quizzes, and availability | Chooses "I want to teach" at sign-up |
-| Admin   | Stored for moderation and support; no admin UI in v1                                                     | Created by the seed script only      |
+| Role    | What they can do                                                           | How they get the role                |
+| ------- | -------------------------------------------------------------------------- | ------------------------------------ |
+| Student | Browse, enroll, read materials, book sessions, use Ask this course         | Chooses "I want to learn" at sign-up |
+| Tutor   | Everything a student can, plus manage courses, materials, and availability | Chooses "I want to teach" at sign-up |
+| Admin   | Stored for moderation and support; no admin UI in Compact                  | Created by the seed script only      |
 
 ## Core flows
 
-1. **Tutor onboarding.** Sign up as a tutor, fill in a profile (bio, meeting link, session length), create a course, upload materials, create a quiz, set availability, and publish.
-2. **Student learning.** Sign up as a student, browse the catalogue, enroll, read materials and mark them done, take a quiz, and see progress on the dashboard.
-3. **Booking.** An enrolled student picks a free slot in their own time zone, both people get a confirmation email, the session appears on both dashboards, a reminder goes out 24 hours before, and either side can cancel (the student up to 12 hours before).
-4. **AI.** An enrolled student asks a question in the course assistant and gets a streamed answer with citations. A tutor can generate quiz questions from a material and reviews them before saving. A study-plan assistant can propose bookings; it never creates one on its own.
+1. **Tutor onboarding.** Sign up, set availability/profile, create a course, upload materials, publish.
+2. **Student learning.** Sign up, browse, enroll, read materials, mark done, see progress on the learning page.
+3. **Booking.** Enrolled student picks a free slot in their time zone; either side can cancel (student up to 12 hours before). No email notifications in Compact.
+4. **AI.** Enrolled student asks a question on the course learning page and gets a streamed answer with citations.
 
-## Scope
+## Scope (Compact)
 
-**v1**
+**In**
 
-- Email and password sign-up and log-in, with sessions in secure cookies.
-- Public course catalogue with search and filters, and a public course page.
-- Course editor: details, PDF and Markdown materials, quizzes, and enrolled students with progress.
-- Weekly availability and session length (30, 45, or 60 minutes).
-- Free enrollment, material downloads, and marking materials as done.
-- Session booking and cancellation, with confirmation, cancellation, and reminder emails.
-- Multiple-choice quizzes with unlimited attempts; the best score counts.
-- Settings: name, UI language, time zone, tutor profile, download my data, delete my account.
-- Two UI languages: English and one of German, French, Spanish, or Dutch.
+- Email/password auth with secure session cookies.
+- Catalogue + course detail; course editor (details, materials, students); availability.
+- Free enrollment, material upload/download, material progress.
+- Session booking and cancellation (no emails).
+- Deployed demo + README.
+- Ask this course (streaming + citations).
 
-**AI**
+**Out (stretch)**
 
-- "Ask this course" assistant with streaming answers and citations. Retrieval is limited in SQL to courses the student is enrolled in or the tutor owns.
-- Quiz question generator. The tutor always reviews questions before they are saved.
-- Study-plan assistant that can propose bookings and never creates them automatically.
-- Usage limits, cost tracking, and an evaluation script.
-
-**Out of scope until v1 is live**
-
-Google OAuth, password reset by email, paid courses with Stripe (test mode), rescheduling, blocked dates, an admin UI, real-time notifications, in-app video calls, ratings and reviews, group sessions, and mobile apps. Tutors paste their own meeting link.
+Quizzes, quiz AI, study-plan agent, dedicated dashboards, settings/GDPR UI, booking emails, perf/e2e/Sentry passes, OAuth, Stripe, and items in [`docs/tasks/stretch.md`](docs/tasks/stretch.md).
 
 ## Stack
 
 TypeScript end to end.
 
-| Layer          | Choice                                                                                      |
-| -------------- | ------------------------------------------------------------------------------------------- |
-| Monorepo       | pnpm workspaces + Turborepo                                                                 |
-| Web            | Next.js (App Router), React 19, Tailwind, shadcn/ui, TanStack Query, React Hook Form + Zod  |
-| API            | NestJS, REST JSON under `/api/v1`, OpenAPI at `/api/docs`                                   |
-| Database       | PostgreSQL + Drizzle ORM; pgvector in the same database                                     |
-| Jobs and cache | Redis + BullMQ                                                                              |
-| Files          | S3-compatible storage (MinIO locally, Cloudflare R2 in production), presigned uploads       |
-| Email          | Mailpit locally, Resend in production                                                       |
-| AI             | Vercel AI SDK; Ollama locally, a hosted provider for the live demo                          |
-| Testing        | Vitest or Jest, Supertest + Testcontainers, Playwright                                      |
-| Hosting        | Vercel (web), Neon (Postgres), Upstash (Redis), a container host or a small VPS for the API |
+| Layer        | Choice                                                                                     |
+| ------------ | ------------------------------------------------------------------------------------------ |
+| Monorepo     | pnpm workspaces + Turborepo                                                                |
+| Web          | Next.js (App Router), React 19, Tailwind, shadcn/ui, TanStack Query, React Hook Form + Zod |
+| API          | NestJS, REST JSON under `/api/v1`, OpenAPI at `/api/docs`                                  |
+| Database     | PostgreSQL + Drizzle ORM; pgvector in the same database                                    |
+| Cache / jobs | Redis available locally; BullMQ email workers are stretch                                  |
+| Files        | S3-compatible storage (MinIO locally, Cloudflare R2 in production), presigned uploads      |
+| AI           | Vercel AI SDK; Ollama locally, a hosted provider for the live demo                         |
+| Testing      | Vitest or Jest + API tests; heavy Testcontainers/Playwright suites are stretch             |
+| Hosting      | Vercel (web), Neon (Postgres), object storage, a container host or small VPS for the API   |
 
 The browser talks only to the Next.js app. `/api/*` is rewritten to the API so session cookies stay on one origin (`SameSite=Lax`).
 
@@ -79,69 +68,61 @@ The browser talks only to the Next.js app. `/api/*` is rewritten to the API so s
 ```text
 apps/
   web/                    Next.js app
-    src/app/[locale]/     routes, prefixed with the locale (/en/courses, /de/courses)
+    src/app/[locale]/     routes, prefixed with the locale
     src/lib/api/          API client (mock, then real) behind one interface
     messages/             i18n strings
-    e2e/                  Playwright tests
   api/                    NestJS app
     src/modules/          auth, users, courses, enrollments, materials, availability,
-                          bookings, quizzes, progress, notifications, ai, health
+                          bookings, progress, ai, health
     src/db/               Drizzle schema, migrations, seed
-    test/                 integration tests (Testcontainers)
 packages/
   shared/                 Zod schemas and types used by both apps
-docs/                     product spec, tasks, and how to follow the build
+docs/                     Compact spec, tasks, how to follow
 ```
 
-## Screens
+## Screens (Compact)
 
 All routes are locale-prefixed.
 
-| Screen                         | Route                                  | Who              |
-| ------------------------------ | -------------------------------------- | ---------------- |
-| Landing                        | `/`                                    | Public           |
-| Sign up and log in             | `/signup`, `/login`                    | Public           |
-| Course catalogue               | `/courses`                             | Public           |
-| Course detail                  | `/courses/[slug]`                      | Public           |
-| Tutor dashboard                | `/tutor`                               | Tutor            |
-| Course editor                  | `/tutor/courses/[id]`                  | Tutor (owner)    |
-| Availability and tutor profile | `/tutor/availability`                  | Tutor            |
-| Quiz builder                   | `/tutor/courses/[id]/quizzes/[quizId]` | Tutor (owner)    |
-| Student dashboard              | `/student`                             | Student          |
-| Course learning page           | `/student/courses/[slug]`              | Enrolled student |
-| Book a session                 | `/student/courses/[slug]/book`         | Enrolled student |
-| Take quiz and result           | `/student/quizzes/[quizId]`            | Enrolled student |
-| Settings                       | `/settings`                            | Signed in        |
-| Study plan                     | `/student/courses/[slug]/plan`         | Enrolled student |
+| Screen                         | Route                          | Who              |
+| ------------------------------ | ------------------------------ | ---------------- |
+| Landing                        | `/`                            | Public           |
+| Sign up and log in             | `/signup`, `/login`            | Public           |
+| Course catalogue               | `/courses`                     | Public           |
+| Course detail                  | `/courses/[slug]`              | Public           |
+| Tutor course list              | `/tutor`                       | Tutor            |
+| Course editor                  | `/tutor/courses/[id]`          | Tutor (owner)    |
+| Availability and tutor profile | `/tutor/availability`          | Tutor            |
+| Course learning (+ Ask panel)  | `/student/courses/[slug]`      | Enrolled student |
+| Book a session                 | `/student/courses/[slug]/book` | Enrolled student |
 
 ## Build phases
 
-| Phase         | Outcome                                                                      |
-| ------------- | ---------------------------------------------------------------------------- |
-| 0. Kickoff    | Repo, CI, and an agreed spec                                                 |
-| 1. Frontend   | Clickable UI with mock data, deployed                                        |
-| 2. Backend    | Real API, database, auth, and the core flows working end to end              |
-| 3. Production | v1 live: Docker, CI/CD, monitoring, emails, GDPR export and account deletion |
-| 4. AI         | RAG assistant with citations, quiz generator, study-plan assistant, evals    |
+| Phase         | Outcome                                          |
+| ------------- | ------------------------------------------------ |
+| 0. Kickoff    | Repo, CI, agreed Compact spec                    |
+| 1. Frontend   | Compact UI with mock data                        |
+| 2. Backend    | Real API: auth, courses, materials, booking      |
+| 3. Production | Live demo URL + README                           |
+| 4. AI         | Ask this course only (kill switch: drop if late) |
 
-Work is split into tickets in [`docs/tasks/`](docs/tasks/README.md). Each ticket is one issue and, normally, one pull request. The week-by-week order is in [`docs/HOW-TO-FOLLOW.md`](docs/HOW-TO-FOLLOW.md).
+Work is split into **~2 h pair tickets** in [`docs/tasks/`](docs/tasks/README.md). Order: [`docs/HOW-TO-FOLLOW.md`](docs/HOW-TO-FOLLOW.md).
 
 ## Quality bar
 
-- Every screen has loading, empty, and error states, works at 375 px wide, is usable with a keyboard, and keeps all copy in the i18n files.
-- Every endpoint validates input with a shared Zod schema, checks role and ownership, returns `{ error: { code, message, details } }`, and has an integration test for success and for forbidden.
-- Times are stored in UTC and shown in the viewer's time zone. A tutor's weekly windows stay fixed in the tutor's time zone across daylight-saving changes.
-- Passwords are at least 10 characters and hashed with argon2id. Only a hash of the session token is stored.
+- Core Compact screens: loading/empty/error, 375 px, keyboard, i18n.
+- Compact endpoints: Zod validation, role/ownership checks, standard error shape; solid tests on auth, courses, materials, bookings.
+- Times in UTC; display in the viewer time zone.
 
 ## Docs
 
-| Document                                                                                                                | What it is                                       |
-| ----------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------ |
-| [`docs/PROJECT-SPEC.md`](docs/PROJECT-SPEC.md)                                                                          | Scope, business rules, data model, API, screens  |
-| [`docs/tasks/`](docs/tasks/README.md)                                                                                   | Tickets with scope and acceptance criteria       |
-| [`docs/HOW-TO-FOLLOW.md`](docs/HOW-TO-FOLLOW.md)                                                                        | Day-one setup and the order to build the tickets |
-| [`docs/ROADMAP.md`](docs/ROADMAP.md)                                                                                    | Stack, what each phase covers, and references    |
-| [Wireframes](https://cursor.com/canvas/store-313d95f8-a359-408f-b7f5-88523446e4f6/52a8c66e-bc0f-4c11-93e5-5fca28bde28b) | All 14 screens, desktop and mobile               |
-| [`scripts/create-issues.mjs`](scripts/create-issues.mjs)                                                                | Creates a GitHub issue for every ticket          |
+| Document                                                                                                                | What it is                                     |
+| ----------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------- |
+| [`docs/PROJECT-SPEC.md`](docs/PROJECT-SPEC.md)                                                                          | Compact scope, rules, data model, API, screens |
+| [`docs/tasks/`](docs/tasks/README.md)                                                                                   | Tickets (~2 h, Pair)                           |
+| [`docs/HOW-TO-FOLLOW.md`](docs/HOW-TO-FOLLOW.md)                                                                        | Pair schedule and weekly loop                  |
+| [`docs/ROADMAP.md`](docs/ROADMAP.md)                                                                                    | Learning track and job search                  |
+| [Wireframes](https://cursor.com/canvas/store-313d95f8-a359-408f-b7f5-88523446e4f6/52a8c66e-bc0f-4c11-93e5-5fca28bde28b) | Compact layouts (+ Stretch group for deferred) |
+| [`scripts/create-issues.mjs`](scripts/create-issues.mjs)                                                                | Creates GitHub issues from phase tickets       |
 
-The spec wins when a ticket and the spec disagree: fix one of them in a pull request so they match again.
+The Compact spec wins when a ticket and the spec disagree: fix one of them in a pull request so they match again.
