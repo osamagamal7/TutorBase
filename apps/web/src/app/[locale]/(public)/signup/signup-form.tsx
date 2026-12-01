@@ -200,8 +200,13 @@ export function SignupForm() {
         />
       </FieldGroup>
 
-      <Button className="py-6 mt-6 w-full" type="submit" form="signup">
-        {t('signUp.submit')}
+      <Button
+        className="py-6 mt-6 w-full"
+        type="submit"
+        form="signup"
+        disabled={signUp.isPending}
+      >
+        {signUp.isPending ? t('signUp.submitting') : t('signUp.submit')}
       </Button>
     </form>
   );

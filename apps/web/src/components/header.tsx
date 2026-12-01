@@ -1,8 +1,10 @@
 import { Link } from '@/i18n/navigation';
 import { Button } from '@/components/ui/button';
 import { Sheet, SheetContent, SheetTrigger } from '@/components/ui/sheet';
+import { useTranslations } from 'next-intl';
 
 export default function Header() {
+  const t = useTranslations('auth');
   return (
     <header className="flex justify-between items-center p-4">
       <div className="flex items-center gap-2">
@@ -16,10 +18,10 @@ export default function Header() {
             Courses
           </Link>
           <Link className="hover:text-blue-500 text-lg" href="/login">
-            Log in
+            <Button variant="default">{t('logIn.submit')}</Button>
           </Link>
           <Link className="hover:text-blue-500 text-lg" href="/signup">
-            <Button variant="default">Sign up</Button>
+            <Button variant="default">{t('signUp.submit')}</Button>
           </Link>
         </div>
       </nav>
