@@ -59,7 +59,7 @@ export default async function LandingPage() {
         </h2>
 
         <div className="grid gap-4 md:grid-cols-3 ">
-          {(['materials', 'sessions', 'quizzes'] as const).map((key) => (
+          {(['materials', 'sessions', 'ask'] as const).map((key) => (
             <article
               key={key}
               className="flex flex-col gap-2 rounded-2xl bg-card p-6 ring-1 ring-foreground/10"

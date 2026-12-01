@@ -1,7 +1,5 @@
 export { useHealth } from './use-health';
 export {
-  useDeleteMe,
-  useExportMe,
   useLogin,
   useLogout,
   useMe,
@@ -42,13 +40,3 @@ export {
   useSlots,
   useUpdateAvailability,
 } from './use-schedule';
-export {
-  useCreateQuiz,
-  useDeleteQuiz,
-  useMyAttempts,
-  usePublishQuiz,
-  useQuiz,
-  useQuizzes,
-  useSubmitAttempt,
-  useUpdateQuiz,
-} from './use-quizzes';

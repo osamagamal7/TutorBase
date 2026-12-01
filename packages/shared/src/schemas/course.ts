@@ -82,3 +82,35 @@ export const EnrollmentSchema = z.object({
 });
 
 export type Enrollment = z.infer<typeof EnrollmentSchema>;
+
+/** Progress from materials marked done only (Compact). */
+export const ProgressSchema = z
+  .object({
+    materials_done: z.int().min(0),
+    materials_total: z.int().min(0),
+    percent: z.int().min(0).max(100),
+  })
+  .superRefine((progress, ctx) => {
+    if (progress.materials_done > progress.materials_total) {
+      ctx.addIssue({
+        code: 'custom',
+        path: ['materials_done'],
+        message: 'materials_done cannot exceed materials_total',
+      });
+    }
+    const expected =
+      progress.materials_total === 0
+        ? 0
+        : Math.round(
+            (progress.materials_done / progress.materials_total) * 100,
+          );
+    if (progress.percent !== expected) {
+      ctx.addIssue({
+        code: 'custom',
+        path: ['percent'],
+        message: 'percent must match materials_done ÷ materials_total',
+      });
+    }
+  });
+
+export type Progress = z.infer<typeof ProgressSchema>;

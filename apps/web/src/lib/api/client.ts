@@ -11,11 +11,6 @@ import type {
   Material,
   Paginated,
   Progress,
-  Question,
-  Quiz,
-  QuizAttempt,
-  QuizForStudent,
-  QuizInput,
   RegisterInput,
   SettingsInput,
   Slot,
@@ -36,7 +31,6 @@ export type CourseDetail = Course & {
   tutor_name: string;
   tutor_bio: string;
   material_count: number;
-  quiz_count: number;
 };
 
 export type CourseStudent = {
@@ -81,19 +75,7 @@ export type BookingView = Booking & {
   meeting_link: string;
 };
 
-export type QuizSummary = Quiz & { question_count: number };
-
-export type QuizDetail = Quiz & { questions: Question[] };
-
-export type AccountExport = {
-  user: User;
-  tutor_profile: TutorProfile | null;
-  enrollments: Enrollment[];
-  bookings: Booking[];
-  quiz_attempts: QuizAttempt[];
-};
-
-/** One method per v1 endpoint in spec section 8. Phase 4 AI routes are omitted. */
+/** One method per Compact v1 endpoint in spec section 8. Phase 4 AI routes are omitted. */
 export interface ApiClient {
   health(): Promise<{ status: 'ok' }>;
 
@@ -103,8 +85,6 @@ export interface ApiClient {
   me(): Promise<User>;
 
   updateMe(input: SettingsInput): Promise<User>;
-  exportMe(): Promise<AccountExport>;
-  deleteMe(input: { password: string }): Promise<void>;
   myCourses(): Promise<Course[]>;
 
   tutorProfile(): Promise<TutorProfile>;
@@ -143,17 +123,5 @@ export interface ApiClient {
   myBookings(scope: 'upcoming' | 'past'): Promise<BookingView[]>;
   cancelBooking(id: string): Promise<BookingView>;
 
-  quizzes(courseId: string): Promise<QuizSummary[]>;
-  createQuiz(courseId: string, input: QuizInput): Promise<QuizDetail>;
-  quiz(id: string): Promise<QuizDetail | QuizForStudent>;
-  updateQuiz(id: string, input: QuizInput): Promise<QuizDetail>;
-  publishQuiz(id: string): Promise<Quiz>;
-  deleteQuiz(id: string): Promise<void>;
-
-  submitAttempt(
-    quizId: string,
-    input: { answers: number[] },
-  ): Promise<QuizAttempt>;
-  myAttempts(quizId: string): Promise<QuizAttempt[]>;
   progress(courseId: string): Promise<Progress>;
 }

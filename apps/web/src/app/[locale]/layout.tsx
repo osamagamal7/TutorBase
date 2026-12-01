@@ -33,7 +33,7 @@ export const metadata: Metadata = {
     template: '%s · Tutorbase',
   },
   description:
-    'Courses, materials, quizzes, and live sessions with independent tutors.',
+    'Courses, materials, live sessions, and an Ask-this-course assistant with independent tutors.',
 };
 
 export function generateStaticParams() {

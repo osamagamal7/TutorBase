@@ -2,7 +2,6 @@ import type { ApiClient } from './client';
 import { mockApiClient } from './mock';
 
 export type {
-  AccountExport,
   ApiClient,
   BookingView,
   CourseDetail,
@@ -12,8 +11,6 @@ export type {
   MaterialPatch,
   MaterialUpload,
   MaterialUploadInput,
-  QuizDetail,
-  QuizSummary,
   TutorProfileInput,
 } from './client';
 export { ApiRequestError } from './errors';

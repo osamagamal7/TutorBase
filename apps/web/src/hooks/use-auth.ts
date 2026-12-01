@@ -78,22 +78,6 @@ export function useUpdateMe() {
   });
 }
 
-export function useExportMe() {
-  return useMutation({
-    mutationFn: () => api.exportMe(),
-  });
-}
-
-export function useDeleteMe() {
-  const queryClient = useQueryClient();
-  return useMutation({
-    mutationFn: (input: { password: string }) => api.deleteMe(input),
-    onSuccess: () => {
-      queryClient.clear();
-    },
-  });
-}
-
 export function useUpdateTutorProfile() {
   const queryClient = useQueryClient();
   return useMutation({

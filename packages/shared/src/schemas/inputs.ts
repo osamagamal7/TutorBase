@@ -2,7 +2,6 @@ import { z } from 'zod';
 
 import { IdSchema, TimestampSchema } from './common';
 import { CourseSchema } from './course';
-import { QuizSchema } from './quiz';
 import { AvailabilityRuleSchema } from './scheduling';
 import { UserSchema } from './user';
 
@@ -34,36 +33,6 @@ export const CourseInputSchema = z.object({
 });
 
 export type CourseInput = z.infer<typeof CourseInputSchema>;
-
-const quizQuestionInputSchema = z
-  .object({
-    prompt: z.string().trim().min(1),
-    options: z.array(z.string().trim().min(1)).min(2).max(6),
-    correct_index: z.int().min(0),
-    explanation: z
-      .string()
-      .trim()
-      .nullable()
-      .optional()
-      .transform((value) => value || null),
-  })
-  .superRefine((question, ctx) => {
-    if (question.correct_index >= question.options.length) {
-      ctx.addIssue({
-        code: 'custom',
-        path: ['correct_index'],
-        message: 'correct_index must point at one of the options',
-      });
-    }
-  });
-
-export const QuizInputSchema = z.object({
-  title: z.string().trim().pipe(QuizSchema.shape.title),
-  pass_score: QuizSchema.shape.pass_score.default(70),
-  questions: z.array(quizQuestionInputSchema).min(1).max(30),
-});
-
-export type QuizInput = z.infer<typeof QuizInputSchema>;
 
 const availabilityWindowSchema = z
   .object({

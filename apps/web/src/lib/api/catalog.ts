@@ -121,9 +121,6 @@ export const catalogApi: Pick<
         material_count: db.materials.filter(
           (material) => material.course_id === course.id,
         ).length,
-        quiz_count: db.quizzes.filter(
-          (quiz) => quiz.course_id === course.id && quiz.status === 'published',
-        ).length,
       };
     });
   },
@@ -211,18 +208,6 @@ export const catalogApi: Pick<
       ) {
         throw apiError('COURSE_HAS_STUDENTS', 'This course still has students');
       }
-      const quizIds = new Set(
-        db.quizzes
-          .filter((quiz) => quiz.course_id === course.id)
-          .map((quiz) => quiz.id),
-      );
-      db.questions = db.questions.filter(
-        (question) => !quizIds.has(question.quiz_id),
-      );
-      db.attempts = db.attempts.filter(
-        (attempt) => !quizIds.has(attempt.quiz_id),
-      );
-      db.quizzes = db.quizzes.filter((quiz) => quiz.course_id !== course.id);
       const materialIds = new Set(
         db.materials
           .filter((material) => material.course_id === course.id)
