@@ -107,5 +107,46 @@
       "logIn": "Log in",
       "signUp": "Sign up"
     }
+  },
+  "auth": {
+    "signUp": {
+      "title": "Create your account",
+      "description": "Choose whether you want to learn or teach.",
+      "submit": "Create account",
+      "submitting": "Creating account…",
+      "hasAccount": "Already have an account?",
+      "logIn": "Log in"
+    },
+    "logIn": {
+      "title": "Log in",
+      "description": "Use the email and password for your Tutorbase account.",
+      "submit": "Log in",
+      "submitting": "Logging in…",
+      "noAccount": "No account yet?",
+      "signUp": "Sign up",
+      "forgotPassword": "Forgot password?"
+    },
+    "fields": {
+      "role": "Choose one",
+      "student": "I want to learn",
+      "tutor": "I want to teach",
+      "name": "Name",
+      "email": "Email",
+      "password": "Password",
+      "showPassword": "Show password",
+      "hidePassword": "Hide password",
+      "terms": "I accept the terms"
+    },
+    "forgot": {
+      "title": "Reset password",
+      "description": "Password reset is coming soon.",
+      "close": "Close"
+    }
+  },
+  "courses": {
+    "title": "Courses",
+    "description": "Browse published courses.",
+    "emptyTitle": "Course catalogue comes next",
+    "emptyText": "TB-015a will add search, filters, and course cards."
   }
 }

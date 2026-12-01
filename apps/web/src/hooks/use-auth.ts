@@ -44,6 +44,7 @@ export function useRegister() {
 }
 
 export function useLogin() {
+  console.log('useLogin');
   const queryClient = useQueryClient();
   return useMutation({
     mutationFn: (input: LoginInput) => api.login(input),
