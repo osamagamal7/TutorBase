@@ -1,8 +1,14 @@
 import { Skeleton } from '@/components/ui/skeleton';
 
-export function CardSkeleton({ count = 3 }: { count?: number }) {
+export function CardSkeleton({
+  count = 3,
+  className = 'grid gap-4 sm:grid-cols-3',
+}: {
+  count?: number;
+  className?: string;
+}) {
   return (
-    <div className="grid gap-4 sm:grid-cols-3">
+    <div className={className}>
       {Array.from({ length: count }).map((_, index) => (
         <div key={index} className="flex flex-col gap-3">
           <Skeleton className="h-28 w-full" />

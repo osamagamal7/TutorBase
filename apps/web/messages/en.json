@@ -146,7 +146,29 @@
   "courses": {
     "title": "Courses",
     "description": "Browse published courses.",
-    "emptyTitle": "Course catalogue comes next",
-    "emptyText": "TB-015a will add search, filters, and course cards."
+    "searchPlaceholder": "Search courses",
+    "filters": {
+      "subject": "Subject",
+      "level": "Level",
+      "language": "Language"
+    },
+    "allSubjects": "All subjects",
+    "allLevels": "All levels",
+    "allLanguages": "All languages",
+    "language": {
+      "en": "English",
+      "de": "German"
+    },
+    "resultCount": "{count, plural, one {# course} other {# courses}}",
+    "noResultsTitle": "No courses match",
+    "noResultsText": "Try a different search or clear the filters.",
+    "clearFilters": "Clear filters",
+    "loading": "Loading courses…",
+    "errorTitle": "Could not load courses",
+    "errorText": "Something went wrong. Try again.",
+    "retry": "Retry",
+    "previous": "Previous",
+    "next": "Next",
+    "page": "Page {page} of {pageCount}"
   }
 }

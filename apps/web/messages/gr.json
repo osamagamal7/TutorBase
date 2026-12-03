@@ -146,7 +146,29 @@
   "courses": {
     "title": "Kurse",
     "description": "Veröffentlichte Kurse durchsuchen.",
-    "emptyTitle": "Kurskatalog folgt als Nächstes",
-    "emptyText": "TB-015a ergänzt Suche, Filter und Kurskarten."
+    "searchPlaceholder": "Kurse suchen",
+    "filters": {
+      "subject": "Fach",
+      "level": "Stufe",
+      "language": "Sprache"
+    },
+    "allSubjects": "Alle Fächer",
+    "allLevels": "Alle Stufen",
+    "allLanguages": "Alle Sprachen",
+    "language": {
+      "en": "Englisch",
+      "de": "Deutsch"
+    },
+    "resultCount": "{count, plural, one {# Kurs} other {# Kurse}}",
+    "noResultsTitle": "Keine passenden Kurse",
+    "noResultsText": "Ändere die Suche oder setze die Filter zurück.",
+    "clearFilters": "Filter zurücksetzen",
+    "loading": "Kurse werden geladen…",
+    "errorTitle": "Kurse konnten nicht geladen werden",
+    "errorText": "Etwas ist schiefgelaufen. Versuch es noch einmal.",
+    "retry": "Erneut versuchen",
+    "previous": "Zurück",
+    "next": "Weiter",
+    "page": "Seite {page} von {pageCount}"
   }
 }
