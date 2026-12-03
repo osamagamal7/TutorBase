@@ -107,5 +107,46 @@
       "logIn": "Anmelden",
       "signUp": "Registrieren"
     }
+  },
+  "auth": {
+    "signUp": {
+      "title": "Konto erstellen",
+      "description": "Wähle, ob du lernen oder unterrichten möchtest.",
+      "submit": "Konto erstellen",
+      "submitting": "Konto wird erstellt…",
+      "hasAccount": "Du hast schon ein Konto?",
+      "logIn": "Anmelden"
+    },
+    "logIn": {
+      "title": "Anmelden",
+      "description": "E-Mail und Passwort deines Tutorbase-Kontos.",
+      "submit": "Anmelden",
+      "submitting": "Anmeldung läuft…",
+      "noAccount": "Noch kein Konto?",
+      "signUp": "Registrieren",
+      "forgotPassword": "Passwort vergessen?"
+    },
+    "fields": {
+      "role": "Wähle eine Option",
+      "student": "Ich möchte lernen",
+      "tutor": "Ich möchte unterrichten",
+      "name": "Name",
+      "email": "E-Mail",
+      "password": "Passwort",
+      "showPassword": "Passwort anzeigen",
+      "hidePassword": "Passwort verbergen",
+      "terms": "Ich akzeptiere die Bedingungen"
+    },
+    "forgot": {
+      "title": "Passwort zurücksetzen",
+      "description": "Das Zurücksetzen des Passworts kommt bald.",
+      "close": "Schließen"
+    }
+  },
+  "courses": {
+    "title": "Kurse",
+    "description": "Veröffentlichte Kurse durchsuchen.",
+    "emptyTitle": "Kurskatalog folgt als Nächstes",
+    "emptyText": "TB-015a ergänzt Suche, Filter und Kurskarten."
   }
 }
