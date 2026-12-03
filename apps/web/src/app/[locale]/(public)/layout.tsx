@@ -1,12 +1,5 @@
-import Header from '@/components/header';
-import Footer from '@/components/footer';
+import PublicShell from '@/components/public-shell';
 
 export default function PublicLayout({ children }: LayoutProps<'/[locale]'>) {
-  return (
-    <>
-      <Header />
-      <main className="flex-1">{children}</main>
-      <Footer />
-    </>
-  );
+  return <PublicShell>{children}</PublicShell>;
 }
