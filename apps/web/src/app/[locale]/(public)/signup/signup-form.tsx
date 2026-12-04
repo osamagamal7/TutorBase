@@ -3,6 +3,7 @@
 import { zodResolver } from '@hookform/resolvers/zod';
 import { RegisterInputSchema, type RegisterInput } from '@tutorbase/shared';
 import { useTranslations } from 'next-intl';
+import { useSearchParams } from 'next/navigation';
 import { useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { Controller } from 'react-hook-form';
@@ -22,9 +23,16 @@ import { Button } from '@/components/ui/button';
 import { Checkbox } from '@/components/ui/checkbox';
 import { HugeiconsIcon } from '@hugeicons/react';
 import { ViewIcon, ViewOffSlashIcon } from '@hugeicons/core-free-icons';
+
+function returnPath(value: string | null) {
+  if (!value?.startsWith('/') || value.startsWith('//')) return null;
+  return value;
+}
+
 export function SignupForm() {
   const t = useTranslations('auth');
   const router = useRouter();
+  const searchParams = useSearchParams();
   const signUp = useRegister();
   const [showPassword, setShowPassword] = useState(false);
 
@@ -42,7 +50,8 @@ export function SignupForm() {
   function onSubmit(values: RegisterInput) {
     signUp.mutate(values, {
       onSuccess: (user) => {
-        router.push(user.role === 'tutor' ? '/tutor' : '/courses');
+        const next = returnPath(searchParams.get('return'));
+        router.push(user.role === 'tutor' ? '/tutor' : (next ?? '/courses'));
       },
     });
   }

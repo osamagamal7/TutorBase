@@ -18,10 +18,11 @@ export function useMe() {
   });
 }
 
-export function useMyCourses() {
+export function useMyCourses(enabled = true) {
   return useQuery({
     queryKey: queryKeys.myCourses,
     queryFn: () => api.myCourses(),
+    enabled,
   });
 }
 

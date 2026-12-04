@@ -1,3 +1,4 @@
+import { Suspense } from 'react';
 import { getTranslations } from 'next-intl/server';
 
 import { SignupForm } from './signup-form';
@@ -11,7 +12,9 @@ export default async function SignupPage() {
         <h1 className="font-heading text-3xl font-semibold">{t('title')}</h1>
         <p className="text-muted-foreground">{t('description')}</p>
       </div>
-      <SignupForm />
+      <Suspense fallback={null}>
+        <SignupForm />
+      </Suspense>
     </div>
   );
 }

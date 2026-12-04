@@ -169,6 +169,18 @@
     "retry": "Erneut versuchen",
     "previous": "Zurück",
     "next": "Weiter",
-    "page": "Seite {page} von {pageCount}"
+    "page": "Seite {page} von {pageCount}",
+    "detail": {
+      "about": "Über diesen Kurs",
+      "tutor": "Tutor",
+      "free": "Kostenlos",
+      "enroll": "Kostenlos einschreiben",
+      "goToCourse": "Zum Kurs",
+      "includes": "Enthalten",
+      "taughtIn": "Unterricht auf {language}",
+      "materials": "{count, plural, one {# Material} other {# Materialien}}",
+      "markDone": "Materialien als erledigt markieren",
+      "liveSessions": "Live-Einzelsitzungen mit {name}"
+    }
   }
 }

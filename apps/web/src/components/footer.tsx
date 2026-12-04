@@ -1,8 +1,10 @@
-import { getTranslations } from 'next-intl/server';
+'use client';
+
+import { useTranslations } from 'next-intl';
 import { Link } from '@/i18n/navigation';
 
-export default async function Footer() {
-  const t = await getTranslations('landing.footer');
+export default function Footer() {
+  const t = useTranslations('landing.footer');
 
   return (
     <footer className="border-t">

@@ -169,6 +169,18 @@
     "retry": "Retry",
     "previous": "Previous",
     "next": "Next",
-    "page": "Page {page} of {pageCount}"
+    "page": "Page {page} of {pageCount}",
+    "detail": {
+      "about": "About this course",
+      "tutor": "Tutor",
+      "free": "Free",
+      "enroll": "Enroll for free",
+      "goToCourse": "Go to course",
+      "includes": "Includes",
+      "taughtIn": "Taught in {language}",
+      "materials": "{count, plural, one {# material} other {# materials}}",
+      "markDone": "Mark materials done",
+      "liveSessions": "Live 1:1 sessions with {name}"
+    }
   }
 }
