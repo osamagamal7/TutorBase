@@ -1,3 +1,5 @@
+import { Suspense } from 'react';
+
 import {
   SidebarProvider,
   SidebarTrigger,
@@ -13,7 +15,9 @@ export default function Layout({ children }: { children: React.ReactNode }) {
   return (
     <MockRoleProvider>
       <SidebarProvider>
-        <AppSidebar />
+        <Suspense fallback={null}>
+          <AppSidebar />
+        </Suspense>
         <SidebarInset>
           <header className="flex items-center gap-2 border-b bg-background p-2">
             <SidebarTrigger />
@@ -21,7 +25,9 @@ export default function Layout({ children }: { children: React.ReactNode }) {
               {process.env.NODE_ENV === 'development' ? (
                 <MockRoleSwitcher />
               ) : null}
-              <LocaleSwitcher />
+              <Suspense fallback={null}>
+                <LocaleSwitcher />
+              </Suspense>
               <Avatar>
                 <AvatarImage src="https://github.com/shadcn.png" />
                 <AvatarFallback>TB</AvatarFallback>
