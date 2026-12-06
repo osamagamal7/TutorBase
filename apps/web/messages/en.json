@@ -57,7 +57,9 @@
     "publishing": "Publishing…",
     "unpublishing": "Unpublishing…",
     "tabs": {
-      "details": "Details"
+      "details": "Details",
+      "materials": "Materials",
+      "uploadMaterials": "Upload materials"
     },
     "fields": {
       "title": "Title",
@@ -83,7 +85,40 @@
     "loading": "Loading course…",
     "errorTitle": "Could not load this course",
     "errorText": "Something went wrong. Try again.",
-    "retry": "Retry"
+    "retry": "Retry",
+    "materials": {
+      "drop": "Drop a PDF or Markdown file here, or click to browse",
+      "hint": "PDF or Markdown, up to 10 MB. At most 30 files.",
+      "uploading": "Uploading {name}…",
+      "columns": {
+        "title": "Title",
+        "type": "Type",
+        "size": "Size"
+      },
+      "types": {
+        "pdf": "PDF",
+        "markdown": "Markdown"
+      },
+      "rename": "Rename",
+      "renaming": "Renaming…",
+      "delete": "Delete",
+      "confirmTitle": "Delete this material?",
+      "confirmText": "Students will no longer see this file.",
+      "confirm": "Delete material",
+      "cancel": "Cancel",
+      "deleting": "Deleting…",
+      "emptyTitle": "No materials yet",
+      "emptyText": "Add a PDF or Markdown file. Students see them in this order.",
+      "loading": "Loading materials…",
+      "errorTitle": "Could not load materials",
+      "errorText": "Something went wrong. Try again.",
+      "retry": "Retry",
+      "validation": {
+        "type": "Only PDF and Markdown files.",
+        "tooLarge": "Materials must be 10 MB or smaller.",
+        "limit": "A course can have at most 30 materials."
+      }
+    }
   },
   "tutorAvailability": {
     "title": "Availability",
