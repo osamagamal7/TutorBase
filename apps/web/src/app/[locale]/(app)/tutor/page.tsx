@@ -1,15 +1,21 @@
 import { getTranslations } from 'next-intl/server';
 
-import { EmptyState } from '@/components/empty-state';
 import { PageHeader } from '@/components/page-header';
+
+import { NewCourseDialog } from './create-course-draft';
+import { TutorCoursesList } from './tutor-courses-list';
 
 export default async function TutorCoursesPage() {
   const t = await getTranslations('tutorCourses');
 
   return (
     <>
-      <PageHeader title={t('title')} description={t('description')} />
-      <EmptyState title={t('emptyTitle')} description={t('emptyText')} />
+      <PageHeader
+        actions={<NewCourseDialog label={t('newCourse')} />}
+        title={t('title')}
+        description={t('description')}
+      />
+      <TutorCoursesList />
     </>
   );
 }

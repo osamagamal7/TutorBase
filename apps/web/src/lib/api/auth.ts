@@ -115,7 +115,15 @@ export const authApi: Pick<
                   enrollment.student_id === user.id,
               ),
             );
-      return courses.map((course) => ({ ...course }));
+      return courses.map((course) => ({
+        ...course,
+        student_count: db.enrollments.filter(
+          (enrollment) => enrollment.course_id === course.id,
+        ).length,
+        material_count: db.materials.filter(
+          (material) => material.course_id === course.id,
+        ).length,
+      }));
     });
   },
 
