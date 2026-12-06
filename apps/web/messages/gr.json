@@ -11,8 +11,79 @@
   "tutorCourses": {
     "title": "Meine Kurse",
     "description": "Kurse anlegen, bearbeiten und veröffentlichen.",
-    "emptyTitle": "Kursliste folgt als Nächstes",
-    "emptyText": "TB-017a lädt hier deine Kurse."
+    "newCourse": "Neuer Kurs",
+    "columns": {
+      "title": "Titel",
+      "status": "Status",
+      "students": "Lernende",
+      "materials": "Materialien"
+    },
+    "studentsCount": "{count, plural, one {# Lernende} other {# Lernende}}",
+    "materialsCount": "{count, plural, one {# Material} other {# Materialien}}",
+    "status": {
+      "draft": "Entwurf",
+      "published": "Veröffentlicht"
+    },
+    "edit": "Bearbeiten",
+    "viewPublic": "Öffentliche Seite",
+    "emptyTitle": "Noch keine Kurse",
+    "emptyText": "Lege einen Kurs an, füge Materialien hinzu und veröffentliche ihn.",
+    "createFirst": "Ersten Kurs anlegen",
+    "loading": "Kurse werden geladen…",
+    "errorTitle": "Deine Kurse konnten nicht geladen werden",
+    "errorText": "Etwas ist schiefgelaufen. Versuch es noch einmal.",
+    "retry": "Erneut versuchen",
+    "create": {
+      "title": "Neuer Kurs",
+      "description": "Beginne mit einem Titel. Den Rest trägst du im Editor ein.",
+      "titleLabel": "Titel",
+      "submit": "Kurs anlegen",
+      "submitting": "Kurs wird angelegt…",
+      "cancel": "Abbrechen"
+    },
+    "validation": {
+      "title": "5 bis 100 Zeichen.",
+      "description": "Höchstens 5.000 Zeichen.",
+      "subject": "Wähle ein Fach.",
+      "level": "Wähle eine Stufe.",
+      "language": "Wähle eine Unterrichtssprache."
+    }
+  },
+  "courseEditor": {
+    "back": "Meine Kurse",
+    "viewPublic": "Öffentliche Seite ansehen",
+    "publish": "Veröffentlichen",
+    "unpublish": "Veröffentlichung aufheben",
+    "publishing": "Wird veröffentlicht…",
+    "unpublishing": "Veröffentlichung wird aufgehoben…",
+    "tabs": {
+      "details": "Details"
+    },
+    "fields": {
+      "title": "Titel",
+      "description": "Beschreibung",
+      "write": "Schreiben",
+      "preview": "Vorschau",
+      "subject": "Fach",
+      "level": "Stufe",
+      "language": "Unterrichtssprache"
+    },
+    "save": "Änderungen speichern",
+    "saving": "Wird gespeichert…",
+    "danger": {
+      "title": "Gefahrenzone",
+      "text": "Diesen Kurs löschen. Nur möglich, solange er ein Entwurf ohne Lernende ist.",
+      "delete": "Kurs löschen",
+      "confirmTitle": "Diesen Kurs löschen?",
+      "confirmText": "Das kann nicht rückgängig gemacht werden.",
+      "confirm": "Kurs löschen",
+      "cancel": "Abbrechen",
+      "deleting": "Kurs wird gelöscht…"
+    },
+    "loading": "Kurs wird geladen…",
+    "errorTitle": "Dieser Kurs konnte nicht geladen werden",
+    "errorText": "Etwas ist schiefgelaufen. Versuch es noch einmal.",
+    "retry": "Erneut versuchen"
   },
   "tutorAvailability": {
     "title": "Verfügbarkeit",

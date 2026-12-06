@@ -11,8 +11,79 @@
   "tutorCourses": {
     "title": "My courses",
     "description": "Create, edit, and publish the courses you teach.",
-    "emptyTitle": "Course list comes next",
-    "emptyText": "TB-017a will load your courses here."
+    "newCourse": "New course",
+    "columns": {
+      "title": "Title",
+      "status": "Status",
+      "students": "Students",
+      "materials": "Materials"
+    },
+    "studentsCount": "{count, plural, one {# student} other {# students}}",
+    "materialsCount": "{count, plural, one {# material} other {# materials}}",
+    "status": {
+      "draft": "Draft",
+      "published": "Published"
+    },
+    "edit": "Edit",
+    "viewPublic": "View public",
+    "emptyTitle": "No courses yet",
+    "emptyText": "Create a course, add materials, then publish it.",
+    "createFirst": "Create your first course",
+    "loading": "Loading courses…",
+    "errorTitle": "Could not load your courses",
+    "errorText": "Something went wrong. Try again.",
+    "retry": "Retry",
+    "create": {
+      "title": "New course",
+      "description": "Start with a title. You can fill in the rest in the editor.",
+      "titleLabel": "Title",
+      "submit": "Create course",
+      "submitting": "Creating course…",
+      "cancel": "Cancel"
+    },
+    "validation": {
+      "title": "Use 5 to 100 characters.",
+      "description": "Use at most 5,000 characters.",
+      "subject": "Choose a subject.",
+      "level": "Choose a level.",
+      "language": "Choose a teaching language."
+    }
+  },
+  "courseEditor": {
+    "back": "My courses",
+    "viewPublic": "View public page",
+    "publish": "Publish",
+    "unpublish": "Unpublish",
+    "publishing": "Publishing…",
+    "unpublishing": "Unpublishing…",
+    "tabs": {
+      "details": "Details"
+    },
+    "fields": {
+      "title": "Title",
+      "description": "Description",
+      "write": "Write",
+      "preview": "Preview",
+      "subject": "Subject",
+      "level": "Level",
+      "language": "Teaching language"
+    },
+    "save": "Save changes",
+    "saving": "Saving…",
+    "danger": {
+      "title": "Danger zone",
+      "text": "Delete this course. Only possible while it is a draft with no students.",
+      "delete": "Delete course",
+      "confirmTitle": "Delete this course?",
+      "confirmText": "This cannot be undone.",
+      "confirm": "Delete course",
+      "cancel": "Cancel",
+      "deleting": "Deleting…"
+    },
+    "loading": "Loading course…",
+    "errorTitle": "Could not load this course",
+    "errorText": "Something went wrong. Try again.",
+    "retry": "Retry"
   },
   "tutorAvailability": {
     "title": "Availability",

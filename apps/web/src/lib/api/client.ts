@@ -27,6 +27,11 @@ export type CourseQuery = {
   pageSize?: number;
 };
 
+export type MyCourse = Course & {
+  student_count: number;
+  material_count: number;
+};
+
 export type CourseDetail = Course & {
   tutor_name: string;
   tutor_bio: string;
@@ -85,7 +90,7 @@ export interface ApiClient {
   me(): Promise<User>;
 
   updateMe(input: SettingsInput): Promise<User>;
-  myCourses(): Promise<Course[]>;
+  myCourses(): Promise<MyCourse[]>;
 
   tutorProfile(): Promise<TutorProfile>;
   updateTutorProfile(input: TutorProfileInput): Promise<TutorProfile>;
