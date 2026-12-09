@@ -57,7 +57,9 @@
     "publishing": "Wird veröffentlicht…",
     "unpublishing": "Veröffentlichung wird aufgehoben…",
     "tabs": {
-      "details": "Details"
+      "details": "Details",
+      "materials": "Materialien",
+      "uploadMaterials": "Materialien hochladen"
     },
     "fields": {
       "title": "Titel",
@@ -83,7 +85,40 @@
     "loading": "Kurs wird geladen…",
     "errorTitle": "Dieser Kurs konnte nicht geladen werden",
     "errorText": "Etwas ist schiefgelaufen. Versuch es noch einmal.",
-    "retry": "Erneut versuchen"
+    "retry": "Erneut versuchen",
+    "materials": {
+      "drop": "PDF oder Markdown hier ablegen, oder klicken zum Auswählen",
+      "hint": "PDF oder Markdown, höchstens 10 MB. Maximal 30 Dateien.",
+      "uploading": "{name} wird hochgeladen…",
+      "columns": {
+        "title": "Titel",
+        "type": "Typ",
+        "size": "Größe"
+      },
+      "types": {
+        "pdf": "PDF",
+        "markdown": "Markdown"
+      },
+      "rename": "Umbenennen",
+      "renaming": "Wird umbenannt…",
+      "delete": "Löschen",
+      "confirmTitle": "Dieses Material löschen?",
+      "confirmText": "Lernende sehen diese Datei danach nicht mehr.",
+      "confirm": "Material löschen",
+      "cancel": "Abbrechen",
+      "deleting": "Wird gelöscht…",
+      "emptyTitle": "Noch keine Materialien",
+      "emptyText": "Füge eine PDF- oder Markdown-Datei hinzu. Lernende sehen sie in dieser Reihenfolge.",
+      "loading": "Materialien werden geladen…",
+      "errorTitle": "Materialien konnten nicht geladen werden",
+      "errorText": "Etwas ist schiefgelaufen. Versuch es noch einmal.",
+      "retry": "Erneut versuchen",
+      "validation": {
+        "type": "Nur PDF- und Markdown-Dateien.",
+        "tooLarge": "Materialien dürfen höchstens 10 MB groß sein.",
+        "limit": "Ein Kurs kann höchstens 30 Materialien haben."
+      }
+    }
   },
   "tutorAvailability": {
     "title": "Verfügbarkeit",

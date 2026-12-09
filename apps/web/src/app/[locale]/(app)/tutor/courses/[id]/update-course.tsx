@@ -12,6 +12,7 @@ import { Badge } from '@/components/ui/badge';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 
 import { CourseDetails } from './course-details';
+import UploadMaterials from './upload-materials';
 
 export default function UpdateCourse({
   params,
@@ -94,9 +95,15 @@ export default function UpdateCourse({
       <Tabs defaultValue="details">
         <TabsList variant="line">
           <TabsTrigger value="details">{tEditor('tabs.details')}</TabsTrigger>
+          <TabsTrigger value="materials">
+            {tEditor('tabs.materials')}
+          </TabsTrigger>
         </TabsList>
         <TabsContent value="details">
           <CourseDetails course={course} />
+        </TabsContent>
+        <TabsContent value="materials">
+          <UploadMaterials />
         </TabsContent>
       </Tabs>
     </div>
