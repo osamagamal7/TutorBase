@@ -288,5 +288,37 @@
       "markDone": "Mark materials done",
       "liveSessions": "Live 1:1 sessions with {name}"
     }
+  },
+  "learning": {
+    "loading": "Loading course…",
+    "errorTitle": "Could not load this course",
+    "errorText": "Something went wrong. Try again.",
+    "retry": "Retry",
+    "enrolled": "Enrolled courses",
+    "book": "Book a session",
+    "more": "More actions",
+    "unenroll": "Unenroll",
+    "unenrollTitle": "Leave this course?",
+    "unenrollText": "Your progress and upcoming sessions for this course will be removed.",
+    "keep": "Keep learning",
+    "unenrollConfirm": "Unenroll",
+    "progress": "Progress",
+    "progressCount": "{done} of {total}",
+    "percentComplete": "{percent}% complete · materials only",
+    "materials": "Materials",
+    "markDone": "Mark {title} done",
+    "markDoneButton": "Mark as done",
+    "markedDone": "Marked done",
+    "openPdf": "Open PDF",
+    "ask": "Ask this course",
+    "back": "Back",
+    "pickMaterial": "Choose a material",
+    "upcoming": "Upcoming sessions",
+    "noSessions": "No upcoming sessions",
+    "join": "Join",
+    "cancelSession": "Cancel",
+    "cancelTooLate": "Students can cancel up to 12 hours before the start",
+    "cancelNote": "Cancel disabled within 12 hours for students. No email in Compact.",
+    "sessionMeta": "{name} · meeting link from 15 min before"
   }
 }
