@@ -288,5 +288,37 @@
       "markDone": "Materialien als erledigt markieren",
       "liveSessions": "Live-Einzelsitzungen mit {name}"
     }
+  },
+  "learning": {
+    "loading": "Kurs wird geladen…",
+    "errorTitle": "Dieser Kurs konnte nicht geladen werden",
+    "errorText": "Etwas ist schiefgelaufen. Versuch es noch einmal.",
+    "retry": "Erneut versuchen",
+    "enrolled": "Eingeschriebene Kurse",
+    "book": "Sitzung buchen",
+    "more": "Weitere Aktionen",
+    "unenroll": "Austragen",
+    "unenrollTitle": "Diesen Kurs verlassen?",
+    "unenrollText": "Dein Fortschritt und kommende Sitzungen für diesen Kurs werden entfernt.",
+    "keep": "Weiterlernen",
+    "unenrollConfirm": "Austragen",
+    "progress": "Fortschritt",
+    "progressCount": "{done} von {total}",
+    "percentComplete": "{percent} % abgeschlossen · nur Materialien",
+    "materials": "Materialien",
+    "markDone": "{title} als erledigt markieren",
+    "markDoneButton": "Als erledigt markieren",
+    "markedDone": "Erledigt",
+    "openPdf": "PDF öffnen",
+    "ask": "Frag diesen Kurs",
+    "back": "Zurück",
+    "pickMaterial": "Material auswählen",
+    "upcoming": "Kommende Sitzungen",
+    "noSessions": "Keine kommenden Sitzungen",
+    "join": "Beitreten",
+    "cancelSession": "Stornieren",
+    "cancelTooLate": "Studierende können bis 12 Stunden vor Beginn stornieren",
+    "cancelNote": "Stornieren ist für Studierende innerhalb von 12 Stunden deaktiviert. Keine E-Mail in Compact.",
+    "sessionMeta": "{name} · Meeting-Link ab 15 Minuten vorher"
   }
 }
