@@ -10,9 +10,24 @@ import { useMyCourses, usePublishCourse, useUnpublishCourse } from '@/hooks';
 import { Link } from '@/i18n/navigation';
 import { Badge } from '@/components/ui/badge';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
-
+import {
+  Tooltip,
+  TooltipContent,
+  TooltipTrigger,
+} from '@/components/ui/tooltip';
+import { useSearchParams } from 'next/navigation';
+import { usePathname, useRouter } from '@/i18n/navigation';
 import { CourseDetails } from './course-details';
 import UploadMaterials from './upload-materials';
+import { CourseStudentsList } from './students-course-list';
+
+const courseTabs = ['details', 'materials', 'students'] as const;
+type CourseTab = (typeof courseTabs)[number];
+
+function courseTab(value: string | null): CourseTab {
+  if (value === 'materials' || value === 'students') return value;
+  return 'details';
+}
 
 export default function UpdateCourse({
   params,
@@ -26,6 +41,17 @@ export default function UpdateCourse({
   const tEditor = useTranslations('courseEditor');
   const publishCourse = usePublishCourse();
   const unpublishCourse = useUnpublishCourse();
+  const searchParams = useSearchParams();
+  const pathname = usePathname();
+  const router = useRouter();
+  const currentTab = courseTab(searchParams.get('tab'));
+
+  function selectTab(value: string | null) {
+    const next = courseTab(value);
+    const params = new URLSearchParams(searchParams.toString());
+    params.set('tab', next);
+    router.replace(`${pathname}?${params.toString()}`);
+  }
 
   if (courses.isPending) {
     return <div>Loading...</div>;
@@ -38,6 +64,9 @@ export default function UpdateCourse({
   if (!course) {
     return <div>Course not found</div>;
   }
+
+  const needsMaterial =
+    course.status === 'draft' && course.material_count === 0;
 
   return (
     <div>
@@ -69,41 +98,60 @@ export default function UpdateCourse({
           >
             {tEditor('viewPublic')}
           </Button>
-          <Button
-            disabled={
-              (course.status === 'draft' && course.material_count === 0) ||
-              publishCourse.isPending ||
-              unpublishCourse.isPending
-            }
-            onClick={() =>
-              course.status === 'published'
-                ? unpublishCourse.mutate(course.id)
-                : publishCourse.mutate(course.id)
-            }
-          >
-            {course.status === 'published'
-              ? unpublishCourse.isPending
-                ? tEditor('unpublishing')
-                : tEditor('unpublish')
-              : publishCourse.isPending
-                ? tEditor('publishing')
-                : tEditor('publish')}
-          </Button>
+          <Tooltip>
+            <TooltipTrigger
+              delay={0}
+              closeOnClick={false}
+              disabled={!needsMaterial}
+              render={
+                <span
+                  className="inline-flex"
+                  tabIndex={needsMaterial ? 0 : undefined}
+                />
+              }
+            >
+              <Button
+                disabled={
+                  needsMaterial ||
+                  publishCourse.isPending ||
+                  unpublishCourse.isPending
+                }
+                onClick={() =>
+                  course.status === 'published'
+                    ? unpublishCourse.mutate(course.id)
+                    : publishCourse.mutate(course.id)
+                }
+              >
+                {course.status === 'published'
+                  ? unpublishCourse.isPending
+                    ? tEditor('unpublishing')
+                    : tEditor('unpublish')
+                  : publishCourse.isPending
+                    ? tEditor('publishing')
+                    : tEditor('publish')}
+              </Button>
+            </TooltipTrigger>
+            <TooltipContent>{tEditor('publishNeedsMaterial')}</TooltipContent>
+          </Tooltip>
         </div>
       </div>
 
-      <Tabs defaultValue="details">
+      <Tabs defaultValue="details" value={currentTab} onValueChange={selectTab}>
         <TabsList variant="line">
           <TabsTrigger value="details">{tEditor('tabs.details')}</TabsTrigger>
           <TabsTrigger value="materials">
             {tEditor('tabs.materials')}
           </TabsTrigger>
+          <TabsTrigger value="students">{tEditor('tabs.students')}</TabsTrigger>
         </TabsList>
         <TabsContent value="details">
           <CourseDetails course={course} />
         </TabsContent>
         <TabsContent value="materials">
           <UploadMaterials />
+        </TabsContent>
+        <TabsContent value="students">
+          <CourseStudentsList course={course} />
         </TabsContent>
       </Tabs>
     </div>
