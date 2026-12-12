@@ -56,9 +56,11 @@
     "unpublish": "Veröffentlichung aufheben",
     "publishing": "Wird veröffentlicht…",
     "unpublishing": "Veröffentlichung wird aufgehoben…",
+    "publishNeedsMaterial": "Füge ein Material hinzu, bevor du veröffentlichst.",
     "tabs": {
       "details": "Details",
       "materials": "Materialien",
+      "students": "Lernende",
       "uploadMaterials": "Materialien hochladen"
     },
     "fields": {
@@ -118,6 +120,17 @@
         "tooLarge": "Materialien dürfen höchstens 10 MB groß sein.",
         "limit": "Ein Kurs kann höchstens 30 Materialien haben."
       }
+    },
+    "students": {
+      "lastActive": "Zuletzt aktiv {when}",
+      "neverActive": "Noch keine Aktivität",
+      "progress": "{percent} %",
+      "emptyTitle": "Noch keine Lernenden",
+      "emptyText": "Lernende erscheinen hier, sobald sie sich einschreiben.",
+      "loading": "Lernende werden geladen…",
+      "errorTitle": "Lernende konnten nicht geladen werden",
+      "errorText": "Etwas ist schiefgelaufen. Versuch es noch einmal.",
+      "retry": "Erneut versuchen"
     }
   },
   "tutorAvailability": {
