@@ -56,9 +56,11 @@
     "unpublish": "Unpublish",
     "publishing": "Publishing…",
     "unpublishing": "Unpublishing…",
+    "publishNeedsMaterial": "Add a material before publishing.",
     "tabs": {
       "details": "Details",
       "materials": "Materials",
+      "students": "Students",
       "uploadMaterials": "Upload materials"
     },
     "fields": {
@@ -118,6 +120,17 @@
         "tooLarge": "Materials must be 10 MB or smaller.",
         "limit": "A course can have at most 30 materials."
       }
+    },
+    "students": {
+      "lastActive": "Last active {when}",
+      "neverActive": "No activity yet",
+      "progress": "{percent}%",
+      "emptyTitle": "No students yet",
+      "emptyText": "Students appear here after they enroll.",
+      "loading": "Loading students…",
+      "errorTitle": "Could not load students",
+      "errorText": "Something went wrong. Try again.",
+      "retry": "Retry"
     }
   },
   "tutorAvailability": {
