@@ -1,7 +1,8 @@
 import { getTranslations } from 'next-intl/server';
 
-import { EmptyState } from '@/components/empty-state';
 import { PageHeader } from '@/components/page-header';
+import { TutorAvailability } from './tutor-availability';
+import { UpcomingSessions } from './upcoming-sessions';
 
 export default async function TutorAvailabilityPage() {
   const t = await getTranslations('tutorAvailability');
@@ -9,7 +10,10 @@ export default async function TutorAvailabilityPage() {
   return (
     <>
       <PageHeader title={t('title')} description={t('description')} />
-      <EmptyState title={t('emptyTitle')} description={t('emptyText')} />
+      <div className="flex flex-col gap-4">
+        <TutorAvailability />
+        <UpcomingSessions />
+      </div>
     </>
   );
 }
