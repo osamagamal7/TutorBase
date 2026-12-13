@@ -150,10 +150,21 @@ export const learningApi: Pick<
       if (!canReadMaterials(courseId, user.id)) {
         throw apiError('FORBIDDEN', 'Enroll to read these materials');
       }
+      const enrollment = findEnrollment(courseId, user.id);
       return db.materials
         .filter((material) => material.course_id === courseId)
         .sort((a, b) => a.position - b.position)
-        .map((material) => ({ ...material }));
+        .map((material) => ({
+          ...material,
+          completed: Boolean(
+            enrollment &&
+            db.completions.some(
+              (completion) =>
+                completion.enrollment_id === enrollment.id &&
+                completion.material_id === material.id,
+            ),
+          ),
+        }));
     });
   },
 

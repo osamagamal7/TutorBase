@@ -80,6 +80,8 @@ export type BookingView = Booking & {
   meeting_link: string;
 };
 
+export type LearningMaterial = Material & { completed: boolean };
+
 /** One method per Compact v1 endpoint in spec section 8. Phase 4 AI routes are omitted. */
 export interface ApiClient {
   health(): Promise<{ status: 'ok' }>;
@@ -112,7 +114,7 @@ export interface ApiClient {
     input: MaterialUploadInput,
   ): Promise<MaterialUpload>;
   createMaterial(courseId: string, input: MaterialCreate): Promise<Material>;
-  materials(courseId: string): Promise<Material[]>;
+  materials(courseId: string): Promise<LearningMaterial[]>;
   updateMaterial(id: string, input: MaterialPatch): Promise<Material>;
   deleteMaterial(id: string): Promise<void>;
   materialDownloadUrl(id: string): Promise<{ download_url: string }>;

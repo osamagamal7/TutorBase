@@ -371,3 +371,14 @@ if (
 ) {
   throw new Error('Seed needs 6 courses, one of them a draft');
 }
+
+export const markdownBodies: Record<string, string> = {
+  'materials/german/greetings.md':
+    '# Greetings\n\n- Hallo\n- Guten Tag\n- Auf Wiedersehen\n',
+  'materials/physics/motion.md':
+    '# Motion\n\nSpeed is distance divided by time.\n',
+  'materials/python/setup.md':
+    '# Setup\n\nInstall Python 3, then run `python --version`.\n',
+  'materials/goethe/vocab.md':
+    '# Vocabulary\n\n| German | English |\n| --- | --- |\n| der Tisch | table |\n',
+};
