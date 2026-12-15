@@ -1,9 +1,9 @@
 import { z } from 'zod';
 
-import { IdSchema, TimestampSchema } from './common';
+import { IdSchema, TimestampSchema, TimezoneSchema } from './common';
 import { CourseSchema } from './course';
 import { AvailabilityRuleSchema } from './scheduling';
-import { UserSchema } from './user';
+import { TutorProfileSchema, UserSchema } from './user';
 
 const emailSchema = z.string().trim().toLowerCase().pipe(z.email());
 
@@ -94,3 +94,13 @@ export const SettingsInputSchema = z.object({
 });
 
 export type SettingsInput = z.infer<typeof SettingsInputSchema>;
+
+export const availabilityFormSchema = z.object({
+  bio: TutorProfileSchema.shape.bio,
+  meeting_link: TutorProfileSchema.shape.meeting_link,
+  session_minutes: TutorProfileSchema.shape.session_minutes,
+  timezone: TimezoneSchema,
+  rules: AvailabilityInputSchema.shape.rules,
+});
+
+export type availabilityFormInput = z.infer<typeof availabilityFormSchema>;
