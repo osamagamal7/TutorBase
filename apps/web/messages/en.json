@@ -400,5 +400,24 @@
     "cancelTooLate": "Students can cancel up to 12 hours before the start",
     "cancelNote": "Cancel disabled within 12 hours for students. No email in Compact.",
     "sessionMeta": "{name} · meeting link from 15 min before"
+  },
+  "booking": {
+    "loading": "Loading times…",
+    "errorTitle": "Could not load times",
+    "errorText": "Something went wrong. Try again.",
+    "retry": "Retry",
+    "back": "← {title}",
+    "title": "Book a session with {name}",
+    "subtitle": "{minutes}-minute session · Times shown in {timeZone}",
+    "steps": {
+      "date": "1 Date",
+      "time": "2 Time",
+      "confirm": "3 Confirm"
+    },
+    "summary": "Summary",
+    "tutor": "Tutor: {name}",
+    "course": "Course: {title}",
+    "confirm": "Confirm booking",
+    "cancelNote": "You can cancel up to 12 hours before."
   }
 }

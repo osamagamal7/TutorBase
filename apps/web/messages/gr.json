@@ -400,5 +400,24 @@
     "cancelTooLate": "Studierende können bis 12 Stunden vor Beginn stornieren",
     "cancelNote": "Stornieren ist für Studierende innerhalb von 12 Stunden deaktiviert. Keine E-Mail in Compact.",
     "sessionMeta": "{name} · Meeting-Link ab 15 Minuten vorher"
+  },
+  "booking": {
+    "loading": "Zeiten werden geladen…",
+    "errorTitle": "Zeiten konnten nicht geladen werden",
+    "errorText": "Etwas ist schiefgelaufen. Versuch es noch einmal.",
+    "retry": "Erneut versuchen",
+    "back": "← {title}",
+    "title": "Sitzung buchen mit {name}",
+    "subtitle": "{minutes}-Minuten-Sitzung · Zeiten in {timeZone}",
+    "steps": {
+      "date": "1 Datum",
+      "time": "2 Zeit",
+      "confirm": "3 Bestätigen"
+    },
+    "summary": "Zusammenfassung",
+    "tutor": "Tutor: {name}",
+    "course": "Kurs: {title}",
+    "confirm": "Buchung bestätigen",
+    "cancelNote": "Du kannst bis 12 Stunden vorher stornieren."
   }
 }
