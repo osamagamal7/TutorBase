@@ -418,6 +418,12 @@
     "tutor": "Tutor: {name}",
     "course": "Kurs: {title}",
     "confirm": "Buchung bestätigen",
-    "cancelNote": "Du kannst bis 12 Stunden vorher stornieren."
+    "confirming": "Wird gebucht…",
+    "cancelNote": "Du kannst bis 12 Stunden vorher stornieren.",
+    "slotTaken": "Diese Zeit wurde gerade gebucht. Wähl eine andere.",
+    "confirmFailed": "Diese Zeit konnte nicht gebucht werden. Versuch es noch einmal.",
+    "successTitle": "Deine Sitzung ist gebucht",
+    "addToCalendar": "Zum Kalender hinzufügen",
+    "backToCourse": "Zurück zum Kurs"
   }
 }

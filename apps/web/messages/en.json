@@ -418,6 +418,12 @@
     "tutor": "Tutor: {name}",
     "course": "Course: {title}",
     "confirm": "Confirm booking",
-    "cancelNote": "You can cancel up to 12 hours before."
+    "confirming": "Booking…",
+    "cancelNote": "You can cancel up to 12 hours before.",
+    "slotTaken": "This time was just booked. Pick another.",
+    "confirmFailed": "Could not book this time. Try again.",
+    "successTitle": "You're booked",
+    "addToCalendar": "Add to calendar",
+    "backToCourse": "Back to course"
   }
 }
