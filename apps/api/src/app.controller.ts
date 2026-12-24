@@ -1,6 +1,6 @@
-import { Controller, Get } from '@nestjs/common';
+import { Body, Controller, Get, Post } from '@nestjs/common';
 import { AppService } from './app.service.js';
-import { UserSchema } from '@tutorbase/shared';
+import { LoginInputSchema, type LoginInput } from '@tutorbase/shared';
 
 @Controller()
 export class AppController {
@@ -9,5 +9,10 @@ export class AppController {
   @Get()
   getHello(): string {
     return this.appService.getHello();
+  }
+
+  @Post('echo')
+  echo(@Body({ schema: LoginInputSchema }) body: LoginInput) {
+    return body;
   }
 }
