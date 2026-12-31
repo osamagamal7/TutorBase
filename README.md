@@ -10,10 +10,26 @@ Use the Node version in `.nvmrc`, then from the repository root:
 
 ```bash
 pnpm install
+pnpm services:up
 pnpm dev
 ```
 
+`pnpm services:up` starts Postgres, Redis, and MinIO with Docker Compose and waits until they are healthy. `pnpm services:down` stops them and keeps data. `pnpm services:reset` deletes the volumes and starts a clean stack.
+
 `pnpm dev` starts the Next.js app at http://localhost:4100 and the API at http://localhost:4200/api/v1.
+
+### Local ports
+
+| Service       | Port | Address                      |
+| ------------- | ---- | ---------------------------- |
+| Next.js       | 4100 | http://localhost:4100        |
+| API           | 4200 | http://localhost:4200/api/v1 |
+| Postgres      | 5432 | `localhost:5432`             |
+| Redis         | 6379 | `localhost:6379`             |
+| MinIO S3 API  | 9000 | http://localhost:9000        |
+| MinIO console | 9001 | http://localhost:9001        |
+
+Local Postgres and MinIO credentials are `tutorbase` / `tutorbase`. The database name is `tutorbase`. The MinIO bucket `tutorbase` is created on start. These values are for local development only.
 
 ## Users
 
